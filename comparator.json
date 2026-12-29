@@ -17,10 +17,12 @@
       "con-ron",
       "lean-kernel-challenge",
       "leanchecker-paranoid",
-      "nanoda_bin",
-      "qed-leaf",
-      "qed-leaf-exec-boundary"
-    ]
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 84
   },
   "theorem_count": 93,
   "challenge_theorem_count": 84,

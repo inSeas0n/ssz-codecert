@@ -106,9 +106,11 @@ def build_comparator(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
                 "lean-kernel-challenge",
                 "leanchecker-paranoid",
                 "nanoda_bin",
-                "qed-leaf",
-                "qed-leaf-exec-boundary",
             ],
+            "kernels_skipped": [
+                "lean4lean:incompatible_olean_header_v4.37.0",
+            ],
+            "paranoid_theorems_checked": len(challenge_theorems),
         },
         "theorem_count": len(theorems),
         "challenge_theorem_count": len(challenge_theorems),

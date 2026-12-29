@@ -8,11 +8,11 @@ Computed post-freeze by `python -B scripts/trust_audit.py boundary --write artif
 
 | Stratum | Scope | Code LOC | Share of Project-Owned | Human-Audit Status |
 | :--- | :--- | ---: | ---: | :--- |
-| **Stratum 1** | Tier-1 Normative Security Spec (`lean/SszMerkleCodeCert/Spec/SecuritySpec.lean`) | `75` | **`1.63%`** (`1.6336%`) | **Human-Audited Spec (`<= 5.0%` Gate PASS)** |
-| **Stratum 2** | Tier-2 Executable Formal Models (`Spec/{SszOffsets,BitlistModel,MerkleizeModel,GindexModel,VectorSchema}.lean`) | `503` | `10.96%` | Machine-Checked + Live 128/128 Rust Parity |
-| **Stratum 3** | Disjoint Lean Proofs, BugInjection Witnesses/Disproofs, Drivers | `1,531` | `33.35%` | Kernel-Checked (`69 []`, `24 [propext]`, `0` Choice/Quot) |
-| **Stratum 4** | Safe Host (`#![forbid(unsafe_code)]` Rust Harness + Python Auditors/Tests) | `2,482` | `54.06%` | `#![forbid(unsafe_code)]` + AST-Scanned (`0` unsafe, `0` ESC-02) |
-| **Total (4-Strata)** | **Project-Owned Codebase (Ex-Vendor)** | **`4,591`** | **`100.00%`** | **`strata_4_sum_matches = true`** |
+| **Stratum 1** | Tier-1 Normative Security Spec (`lean/SszMerkleCodeCert/Spec/SecuritySpec.lean`) | `75` | **`1.63%`** (`1.6329%`) | **Human-Audited Spec (`<= 5.0%` Gate PASS)** |
+| **Stratum 2** | Tier-2 Executable Formal Models (`Spec/{SszOffsets,BitlistModel,MerkleizeModel,GindexModel,VectorSchema}.lean`) | `503` | `10.95%` | Machine-Checked + Live 128/128 Rust Parity |
+| **Stratum 3** | Disjoint Lean Proofs, BugInjection Witnesses/Disproofs, Drivers | `1,531` | `33.33%` | Kernel-Checked (`69 []`, `24 [propext]`, `0` Choice/Quot) |
+| **Stratum 4** | Safe Host (`#![forbid(unsafe_code)]` Rust Harness + Python Auditors/Tests) | `2,484` | `54.08%` | `#![forbid(unsafe_code)]` + AST-Scanned (`0` unsafe, `0` ESC-02) |
+| **Total (4-Strata)** | **Project-Owned Codebase (Ex-Vendor)** | **`4,593`** | **`100.00%`** | **`strata_4_sum_matches = true`** |
 
 - **Dynamic BFS Tier-1 Transitive Import Closure (Ex-Vendor)**: `lean/SszMerkleCodeCert/Spec/SecuritySpec.lean` imports **only** `Vendor.ConstellationCoreSingle` (zero project-owned Tier-2 imports). Consequently, `tier1_transitive_closure_loc = 75` LOC (`1.63% <= 5.0%`), verified by hard-negative `reject_tier1_transitive_import_closure_breach` in `scripts/trust_audit.py self-test`.
 - **Anti-Goodhart Vendor Exclusion Proof**: `scripts/trust_audit.py self-test` locks `anti_goodhart_vendor_excluded`, proving a `5,000`-LOC vendored library cannot mask a `> 5.0%` project-owned Tier-1 breach.
@@ -21,11 +21,11 @@ Computed post-freeze by `python -B scripts/trust_audit.py boundary --write artif
 
 | Stratum | Scope | Code LOC | Share of Full Repo |
 | :--- | :--- | ---: | ---: |
-| **Strata 1–4** | Project-Owned Codebase (Tier-1 + Tier-2 + Proofs + Safe Host) | `4,591` | `16.95%` |
+| **Strata 1–4** | Project-Owned Codebase (Tier-1 + Tier-2 + Proofs + Safe Host) | `4,593` | `16.95%` |
 | **Stratum 5** | Vendored `lean/Vendor/ConstellationCoreSingle.lean` (`v3.0.0`, `feat/v3.0.0-verirefine-grand-unification@f0c9789`, SHA-256 pinned) | `22,500` | `83.05%` |
-| **Total (5-Strata)** | **Full Repository (`strata_5_sum_matches = true`)** | **`27,091`** | **`100.00%`** |
+| **Total (5-Strata)** | **Full Repository (`strata_5_sum_matches = true`)** | **`27,093`** | **`100.00%`** |
 
-Full-repo Tier-1 ratio is `75 / 27,091 = 0.28%` (`0.2768%`).
+Full-repo Tier-1 ratio is `75 / 27,093 = 0.28%` (`0.2768%`).
 
 ## 3. Exact Per-File Tier-1 & Tier-2 LOC Table
 
@@ -43,7 +43,7 @@ Full-repo Tier-1 ratio is `75 / 27,091 = 0.28%` (`0.2768%`).
 | Metric | `scripts/trust_audit.py` | `rc trust-audit boundary` | Delta & Cause |
 | :--- | ---: | ---: | :--- |
 | Files Scanned | `39` | `39` | `0` (exact match) |
-| Total Code LOC | `27,091` | `27,018` | `+73` LOC (Python multiline docstring counting in `scripts/trust_audit.py` vs. `rc` docstring stripping) |
+| Total Code LOC | `27,093` | `27,020` | `+73` LOC (Python multiline docstring counting in `scripts/trust_audit.py` vs. `rc` docstring stripping) |
 | Lean Holes / `sorry` | `0` | `0` | `0` |
 | Rust `unsafe` / Boundary Items | `0` | `0` (`beta_audit = 0.0`) | `0` |
 

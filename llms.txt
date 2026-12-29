@@ -6,7 +6,7 @@
 - **Lean Toolchain**: `leanprover/lean4:v4.37.0` (Pure-Init, `0` Mathlib, `0 sorryAx`, `0 Classical.choice`, `0 Quot.sound`)
 - **Public Theorems**: `93` (`69` zero-axiom `[]`, `24` `[propext]`) | **Palomar `Challenge.lean`**: `84` flagship theorems (1:1 examples + `#guard_msgs`)
 - **Negative Controls**: `6/6` lowercase `lean/neg/neg_01..06_*.lean` semantic kernel refutations
-- **Dual-TCB (Anti-Goodhart)**: Tier-1 `75` LOC = `1.63%` ex-vendor (`4,591` project-owned LOC; transitive closure `75` LOC = `1.63%`) | Full-repo `27,091` LOC (`22,500` vendored `ConstellationCoreSingle.lean` `v3.0.0`)
+- **Dual-TCB (Anti-Goodhart)**: Tier-1 `75` LOC = `1.63%` ex-vendor (`4,593` project-owned LOC; transitive closure `75` LOC = `1.63%`) | Full-repo `27,093` LOC (`22,500` vendored `ConstellationCoreSingle.lean` `v3.0.0`)
 - **Live Parity**: `128/128` balanced vectors (`64` accept, `64` reject; `agreement_rate = 1.0`, `pearson_r = 1.0`)
 - **BugInjection & Mutant-Reintro**: `4/4 PASS_BUG_CAUGHT` (`M01`..`M04`; `live_repo_unchanged = true`)
 - **Upstream Audit**: `0` unpatched live upstream vulnerabilities found at pinned HEADs

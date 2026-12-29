@@ -31,20 +31,20 @@
 
 ## Anti-Goodhart Dual-TCB Breakdown
 
-### 4-Strata Project-Owned TCB (Ex-Vendor = `4,591` LOC = `100.00%`)
+### 4-Strata Project-Owned TCB (Ex-Vendor = `4,593` LOC = `100.00%`)
 
 | Stratum | Scope | Code LOC | Share |
 | :--- | :--- | ---: | ---: |
 | **Stratum 1** | Tier-1 Normative Spec (`lean/SszMerkleCodeCert/Spec/SecuritySpec.lean`) | `75` | **`1.63%`** |
-| **Stratum 2** | Tier-2 Executable Models (`Spec/{SszOffsets,BitlistModel,MerkleizeModel,GindexModel,VectorSchema}.lean`) | `503` | `10.96%` |
-| **Stratum 3** | Disjoint Lean Proofs, BugInjection Witnesses/Disproofs, Drivers | `1,531` | `33.35%` |
-| **Stratum 4** | Safe Host (`#![forbid(unsafe_code)]` Rust Harness + Python Verifiers/Tests) | `2,482` | `54.06%` |
+| **Stratum 2** | Tier-2 Executable Models (`Spec/{SszOffsets,BitlistModel,MerkleizeModel,GindexModel,VectorSchema}.lean`) | `503` | `10.95%` |
+| **Stratum 3** | Disjoint Lean Proofs, BugInjection Witnesses/Disproofs, Drivers | `1,531` | `33.33%` |
+| **Stratum 4** | Safe Host (`#![forbid(unsafe_code)]` Rust Harness + Python Verifiers/Tests) | `2,484` | `54.08%` |
 
-### 5-Strata Full-Repository Breakdown (`27,091` LOC = `100.00%`)
+### 5-Strata Full-Repository Breakdown (`27,093` LOC = `100.00%`)
 
-- **Strata 1–4 (Project-Owned)**: `4,591` LOC (`16.95%`)
+- **Strata 1–4 (Project-Owned)**: `4,593` LOC (`16.95%`)
 - **Stratum 5 (Vendored `ConstellationCoreSingle.lean` `v3.0.0`, `feat/v3.0.0-verirefine-grand-unification@f0c9789`)**: `22,500` LOC (`83.05%`)
-- Full-repo Tier-1 share: `75 / 27,091 = 0.28%` (non-binding; `<= 5.0%` gate is enforced strictly ex-vendor).
+- Full-repo Tier-1 share: `75 / 27,093 = 0.28%` (non-binding; `<= 5.0%` gate is enforced strictly ex-vendor).
 
 ## Headline Proved Theorems
 
