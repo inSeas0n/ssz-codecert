@@ -1,0 +1,16 @@
+{
+  "id": "M02",
+  "kind": "Mutants",
+  "slug": "M02_BitlistTrailingZeroSentinel",
+  "law_id": "W92I-10",
+  "target_repo": "sigp/ethereum_ssz",
+  "target_file": "ssz/src/bitfield.rs",
+  "patch": "mutants/m02_bitlist_allow_trailing_zero_sentinel.diff",
+  "expected_witness_token": "WITNESS_M02_BITLIST_TRAILING_ZERO_SENTINEL_ACCEPTED",
+  "rust_test": "witness_m02_bitlist_trailing_zero_sentinel",
+  "lean_disproof": "SszMerkleCodeCert.BugInjection.M02_BitlistTrailingZeroSentinel.disproof_buggy_violates_spec",
+  "witness_inputs": {
+    "max_bits": 16,
+    "trailing_zero_bytes": [1, 0]
+  }
+}

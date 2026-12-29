@@ -1,0 +1,37 @@
+{
+  "title": "SszMerkleCodeCert: Pure-Init Lean 4.37.0 Formal Verification and Live Safe-Rust Parity for Sigma Prime's Ethereum SSZ & Merkleization Stack",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-29",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/ssz-codecert",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "keywords": [
+    "formal-verification",
+    "lean4",
+    "ethereum",
+    "ssz",
+    "merkleization",
+    "generalized-index",
+    "rust",
+    "lighthouse"
+  ],
+  "description": "Pure-Init Lean 4.37.0 formal verification campaign (93 audited public theorems: 69 zero-axiom [], 24 [propext], 0 Classical.choice, 0 Quot.sound, 0 sorryAx; 84 Palomar Challenge flagship theorems), live #![forbid(unsafe_code)] Rust 128/128 differential parity suite (r = 1.000), and 4/4 isolated TemporaryDirectory mutant reintroduction witnesses for Sigma Prime's Ethereum Consensus SSZ & Merkleization stack (sigp/ethereum_ssz v0.10.4 @ 974f78f4, sigp/tree_hash v0.12.1 @ e5ea1875, sigp/ssz_types v0.14.1 @ b7211933)."
+}

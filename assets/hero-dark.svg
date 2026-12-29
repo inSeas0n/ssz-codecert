@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-label="SszMerkleCodeCert Formal Verification Banner (Dark)">
+  <defs>
+    <linearGradient id="bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="240" rx="16" fill="url(#bg-dark)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="0" y="0" width="960" height="6" rx="3" fill="url(#accent-dark)"/>
+  <g transform="translate(44,44)">
+    <rect x="0" y="0" width="56" height="56" rx="12" fill="#1d4ed8"/>
+    <path d="M28 11 L43 17 V29 C43 37.5 36.5 44 28 47 C19.5 44 13 37.5 13 29 V17 Z" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M21 28 L26 33 L36 22" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="74" y="27" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="28" font-weight="700" fill="#f8fafc">SszMerkleCodeCert</text>
+    <text x="74" y="50" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" fill="#cbd5e1">Pure-Init Lean 4.37.0 Formal Verification &amp; Live Safe-Rust Parity for Sigma Prime Ethereum SSZ</text>
+  </g>
+  <g transform="translate(44,126)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5">
+    <rect x="0" y="0" width="205" height="68" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="14" y="26" font-weight="700" fill="#60a5fa">93 Public Theorems</text>
+    <text x="14" y="48" fill="#cbd5e1">69 [] · 24 [propext] · 0 choice</text>
+
+    <rect x="222" y="0" width="215" height="68" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="236" y="26" font-weight="700" fill="#2dd4bf">128/128 Live Parity</text>
+    <text x="236" y="48" fill="#cbd5e1">r = 1.000 · 64 accept / 64 reject</text>
+
+    <rect x="454" y="0" width="200" height="68" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="468" y="26" font-weight="700" fill="#a5b4fc">4/4 Mutant Reintro</text>
+    <text x="468" y="48" fill="#cbd5e1">TempDir · #![forbid(unsafe)]</text>
+
+    <rect x="671" y="0" width="201" height="68" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="685" y="26" font-weight="700" fill="#34d399">Dual-TCB 1.63%</text>
+    <text x="685" y="48" fill="#cbd5e1">75/4,591 LOC · 0 live bugs</text>
+  </g>
+</svg>

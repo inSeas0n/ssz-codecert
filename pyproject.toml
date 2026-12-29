@@ -1,0 +1,17 @@
+[project]
+name = "ssz-codecert"
+version = "1.0.0"
+description = "Pure-Init Lean 4.37.0 formal verification, live safe-Rust parity, and isolated TempDir mutant reintroduction for Sigma Prime's Ethereum SSZ & Merkleization stack"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Jordan D. Endres" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

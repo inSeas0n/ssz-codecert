@@ -1,0 +1,16 @@
+{
+  "id": "M03",
+  "kind": "Mutants",
+  "slug": "M03_TreeHashSkipMixInLength",
+  "law_id": "W92I-11",
+  "target_repo": "sigp/ssz_types",
+  "target_file": "src/variable_list.rs",
+  "patch": "mutants/m03_tree_hash_skip_mix_in_length.diff",
+  "expected_witness_token": "WITNESS_M03_TREE_HASH_SKIP_MIX_IN_LENGTH_COLLISION",
+  "rust_test": "witness_m03_tree_hash_skip_mix_in_length",
+  "lean_disproof": "SszMerkleCodeCert.BugInjection.M03_TreeHashSkipMixInLength.disproof_buggy_violates_spec",
+  "witness_inputs": {
+    "list_a": [0],
+    "list_b": [0, 0]
+  }
+}

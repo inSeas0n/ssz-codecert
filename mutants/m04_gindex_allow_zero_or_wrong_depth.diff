@@ -1,0 +1,12 @@
+diff --git a/tree_hash/src/merkle_hasher.rs b/tree_hash/src/merkle_hasher.rs
+--- a/tree_hash/src/merkle_hasher.rs
++++ b/tree_hash/src/merkle_hasher.rs
+@@ -181,7 +181,7 @@
+     /// If `num_leaves == 0`, a tree of depth 1 will be created. If no leaves are provided it will
+     /// return a root of `[0; 32]`.
+     pub fn with_leaves(num_leaves: usize) -> Self {
+-        let depth = get_depth(num_leaves.next_power_of_two()) + 1;
++        let depth = get_depth(num_leaves.next_power_of_two()) + 2;
+         Self::with_depth(depth)
+     }
+ 

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use SszMerkleCodeCert in research or formal verification benchmarks, please cite this software."
+title: "SszMerkleCodeCert: Pure-Init Lean 4.37.0 Formal Verification and Live Safe-Rust Parity for Sigma Prime's Ethereum SSZ & Merkleization Stack"
+type: software
+version: "1.0.0"
+date-released: "2026-12-29"
+license: MIT
+authors:
+  - family-names: Endres
+    given-names: Jordan D.
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - formal-verification
+  - lean4
+  - ethereum
+  - ssz
+  - merkleization
+  - generalized-index
+  - rust
+  - lighthouse
+abstract: >-
+  Pure-Init Lean 4.37.0 formal verification campaign (93 audited public theorems:
+  69 zero-axiom [], 24 [propext], 0 Classical.choice, 0 Quot.sound, 0 sorryAx;
+  84 Palomar Challenge flagship theorems), live #![forbid(unsafe_code)] Rust
+  128/128 differential parity suite (r = 1.000), and 4/4 isolated TemporaryDirectory
+  mutant reintroduction witnesses for Sigma Prime's Ethereum Consensus SSZ &
+  Merkleization stack (sigp/ethereum_ssz v0.10.4 @ 974f78f4, sigp/tree_hash v0.12.1
+  @ e5ea1875, sigp/ssz_types v0.14.1 @ b7211933).

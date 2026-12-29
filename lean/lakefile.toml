@@ -1,0 +1,20 @@
+name = "ssz_codecert"
+defaultTargets = ["SszMerkleCodeCert", "emit_golden_vectors"]
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true"]
+
+[[lean_lib]]
+name = "Vendor"
+globs = ["Vendor.+"]
+
+[[lean_lib]]
+name = "SszMerkleCodeCert"
+globs = [
+  "SszMerkleCodeCert",
+  "SszMerkleCodeCert.Spec.+",
+  "SszMerkleCodeCert.Proofs.+",
+  "SszMerkleCodeCert.BugInjection.+",
+]
+
+[[lean_exe]]
+name = "emit_golden_vectors"
+root = "EmitGoldenVectors"

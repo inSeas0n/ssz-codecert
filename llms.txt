@@ -1,0 +1,26 @@
+# SszMerkleCodeCert
+
+> Pure-Init Lean 4.37.0 formal verification, live `#![forbid(unsafe_code)]` Rust differential parity (`128/128`), and isolated `TemporaryDirectory()` mutant reintroduction (`4/4`) for Sigma Prime's Ethereum SSZ & Merkleization stack (`sigp/ethereum_ssz` `v0.10.4` @ `974f78f4`, `sigp/tree_hash` `v0.12.1` @ `e5ea1875`, `sigp/ssz_types` `v0.14.1` @ `b7211933`).
+
+## Core Metrics
+- **Lean Toolchain**: `leanprover/lean4:v4.37.0` (Pure-Init, `0` Mathlib, `0 sorryAx`, `0 Classical.choice`, `0 Quot.sound`)
+- **Public Theorems**: `93` (`69` zero-axiom `[]`, `24` `[propext]`) | **Palomar `Challenge.lean`**: `84` flagship theorems (1:1 examples + `#guard_msgs`)
+- **Negative Controls**: `6/6` lowercase `lean/neg/neg_01..06_*.lean` semantic kernel refutations
+- **Dual-TCB (Anti-Goodhart)**: Tier-1 `75` LOC = `1.63%` ex-vendor (`4,591` project-owned LOC; transitive closure `75` LOC = `1.63%`) | Full-repo `27,091` LOC (`22,500` vendored `ConstellationCoreSingle.lean` `v3.0.0`)
+- **Live Parity**: `128/128` balanced vectors (`64` accept, `64` reject; `agreement_rate = 1.0`, `pearson_r = 1.0`)
+- **BugInjection & Mutant-Reintro**: `4/4 PASS_BUG_CAUGHT` (`M01`..`M04`; `live_repo_unchanged = true`)
+- **Upstream Audit**: `0` unpatched live upstream vulnerabilities found at pinned HEADs
+
+## Key Files
+- `lean/SszMerkleCodeCert/Spec/SecuritySpec.lean`: Tier-1 normative security predicates (`75` LOC)
+- `lean/SszMerkleCodeCert/Spec/{SszOffsets,BitlistModel,MerkleizeModel,GindexModel,VectorSchema}.lean`: Tier-2 models (`503` LOC)
+- `lean/SszMerkleCodeCert/Proofs/*.lean`: Constructive proofs (`0` local definitions)
+- `lean/SszMerkleCodeCert/BugInjection/Mutants/M01..M04/` & `mutants/m01..m04.diff`: `4` witnesses, non-vacuity proofs, disproofs, and verified `.diff`s
+- `rust_harness/tests/{golden_vectors_parity,bug_injection_witnesses}.rs`: Live safe-Rust verification suite (`#![forbid(unsafe_code)]`)
+- `docs/REPORT.md`, `docs/TRUSTED_BASE.md`, `SECURITY.md`, `formalization.yaml`, `comparator.json`
+
+## Quick Verification
+```bash
+python -B scripts/verify_all.py --strict
+pytest tests/ -v -p no:cacheprovider
+```

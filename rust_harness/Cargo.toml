@@ -1,0 +1,38 @@
+[package]
+name = "ssz-codecert-harness"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+alloy-primitives = "1"
+ethereum_hashing = { version = "0.8", default-features = false, features = ["ring", "zero_hash_cache"] }
+ethereum_ssz = { path = "../third_party/ethereum_ssz/ssz" }
+ethereum_ssz_derive = { path = "../third_party/ethereum_ssz/ssz_derive" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ssz_types = { path = "../third_party/ssz_types" }
+tree_hash = { path = "../third_party/tree_hash/tree_hash" }
+tree_hash_derive = { path = "../third_party/tree_hash/tree_hash_derive" }
+typenum = "1"
+
+[patch.crates-io]
+ethereum_ssz = { path = "../third_party/ethereum_ssz/ssz" }
+ethereum_ssz_derive = { path = "../third_party/ethereum_ssz/ssz_derive" }
+tree_hash = { path = "../third_party/tree_hash/tree_hash" }
+tree_hash_derive = { path = "../third_party/tree_hash/tree_hash_derive" }
+
+[profile.test.package."*"]
+opt-level = 3
+
+[profile.test.package.ethereum_ssz]
+opt-level = 0
+debug = 0
+
+[profile.test.package.tree_hash]
+opt-level = 0
+debug = 0
+
+[profile.test.package.ssz_types]
+opt-level = 0
+debug = 0

@@ -1,0 +1,75 @@
+{
+  "schema_version": "wave92i-z3-prelock-track-v1",
+  "wave": "92I",
+  "track": "SszMerkleCodeCert",
+  "source_receipt_sha256": "7a3066104aefd19c9bb6d1992e12728324db6c1198f277f049d27d7eac2bf099",
+  "z3_version": "5.4.1",
+  "track_laws_count": 4,
+  "laws_proved_unsat": 4,
+  "guard_ablations_sat": 4,
+  "zero_ast_implies": true,
+  "all_passed": true,
+  "laws": [
+    {
+      "law_id": "W92I-09",
+      "theory": "QF_LIA",
+      "title": "SSZ variable-length offsets off_0 == fixed_len, monotonic <= total_len, zero unparsed gaps",
+      "zero_ast_implies": true,
+      "preconditions_non_vacuous": "sat",
+      "law_verdict": "PROVED_UNSAT",
+      "guard_ablation_verdict": "NECESSARY_SAT",
+      "ablation_witness": {
+        "fixed_len": "12",
+        "off0": "16",
+        "off1": "24",
+        "off2": "20",
+        "total_len": "32"
+      },
+      "passed": true
+    },
+    {
+      "law_id": "W92I-10",
+      "theory": "QF_LIA",
+      "title": "SSZ Bitlist[N] non-empty nonzero sentinel byte canonicality and bit-length <= N ceiling",
+      "zero_ast_implies": true,
+      "preconditions_non_vacuous": "sat",
+      "law_verdict": "PROVED_UNSAT",
+      "guard_ablation_verdict": "NECESSARY_SAT",
+      "ablation_witness": {
+        "byte_len": "2",
+        "last_byte": "0",
+        "max_bits": "16"
+      },
+      "passed": true
+    },
+    {
+      "law_id": "W92I-11",
+      "theory": "QF_LIA",
+      "title": "SSZ merkleize(chunks, limit) power-of-2 capacity bound and mix_in_length anti-collision binding",
+      "zero_ast_implies": true,
+      "preconditions_non_vacuous": "sat",
+      "law_verdict": "PROVED_UNSAT",
+      "guard_ablation_verdict": "NECESSARY_SAT",
+      "ablation_witness": {
+        "data_root_1": "42",
+        "list_len_1": "1",
+        "list_len_2": "2"
+      },
+      "passed": true
+    },
+    {
+      "law_id": "W92I-12",
+      "theory": "QF_LIA",
+      "title": "SSZ generalized-index g >= 1 exact floor(log2(g)) branch depth and strict parent descent",
+      "zero_ast_implies": true,
+      "preconditions_non_vacuous": "sat",
+      "law_verdict": "PROVED_UNSAT",
+      "guard_ablation_verdict": "NECESSARY_SAT",
+      "ablation_witness": {
+        "g": "0",
+        "parent": "0"
+      },
+      "passed": true
+    }
+  ]
+}

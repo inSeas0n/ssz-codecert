@@ -1,0 +1,353 @@
+{
+  "schema_version": "dual-tcb-audit-v2",
+  "anti_goodhart_vendor_excluded": true,
+  "files_scanned": 39,
+  "tier1_spec_loc": 75,
+  "tier1_transitive_closure_files": [
+    "lean/SszMerkleCodeCert/Spec/SecuritySpec.lean"
+  ],
+  "tier1_transitive_closure_loc": 75,
+  "tier2_model_loc": 503,
+  "disjoint_proof_lean_loc": 1531,
+  "safe_host_loc": 2482,
+  "project_owned_loc": 4591,
+  "vendored_canon_loc": 22500,
+  "full_repo_loc": 27091,
+  "tier1_ratio_ex_vendor_pct": 1.6336,
+  "tier1_closure_ratio_ex_vendor_pct": 1.6336,
+  "tier1_ratio_full_repo_pct": 0.2768,
+  "strata_4_sum_matches": true,
+  "strata_5_sum_matches": true,
+  "lean_holes_total": 0,
+  "lean_axioms_total": 0,
+  "rust_unsafe_total": 0,
+  "rust_missing_forbid_unsafe": [],
+  "python_ast_violations": {},
+  "ok": true,
+  "per_file": {
+    "lean/Challenge.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 253,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/EmitGoldenVectors.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 9,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/BugInjection/All.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 78,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/BugInjection/Mutants/M01_SszNonMonotonicOrGapOffset/Disproof.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 17,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/BugInjection/Mutants/M01_SszNonMonotonicOrGapOffset/NonVacuity.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 23,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/BugInjection/Mutants/M01_SszNonMonotonicOrGapOffset/Witness.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 11,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/BugInjection/Mutants/M02_BitlistTrailingZeroSentinel/Disproof.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 17,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/BugInjection/Mutants/M02_BitlistTrailingZeroSentinel/NonVacuity.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 16,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/BugInjection/Mutants/M02_BitlistTrailingZeroSentinel/Witness.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 9,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/BugInjection/Mutants/M03_TreeHashSkipMixInLength/Disproof.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 15,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/BugInjection/Mutants/M03_TreeHashSkipMixInLength/NonVacuity.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 21,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/BugInjection/Mutants/M03_TreeHashSkipMixInLength/Witness.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 10,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/BugInjection/Mutants/M04_GindexZeroOrWrongDepth/Disproof.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 25,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/BugInjection/Mutants/M04_GindexZeroOrWrongDepth/NonVacuity.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 26,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/BugInjection/Mutants/M04_GindexZeroOrWrongDepth/Witness.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 12,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/Proofs/BitlistProofs.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 102,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/Proofs/CompositionalProofs.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 108,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/Proofs/GindexProofs.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 140,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/Proofs/MerkleizeProofs.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 250,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/Proofs/SszOffsetsProofs.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 190,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/Spec/BitlistModel.lean": {
+      "stratum": "stratum2_tier2_model",
+      "loc": 51,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/Spec/GindexModel.lean": {
+      "stratum": "stratum2_tier2_model",
+      "loc": 57,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/Spec/MerkleizeModel.lean": {
+      "stratum": "stratum2_tier2_model",
+      "loc": 71,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/Spec/SecuritySpec.lean": {
+      "stratum": "stratum1_tier1_spec",
+      "loc": 75,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/Spec/SszOffsets.lean": {
+      "stratum": "stratum2_tier2_model",
+      "loc": 74,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert/Spec/VectorSchema.lean": {
+      "stratum": "stratum2_tier2_model",
+      "loc": 250,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/SszMerkleCodeCert.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 12,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/Vendor/ConstellationCoreSingle.lean": {
+      "stratum": "stratum5_vendored_canon",
+      "loc": 22500,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "lean/VerifyAxioms.lean": {
+      "stratum": "stratum3_lean_proofs",
+      "loc": 187,
+      "hole_count": 0,
+      "holes": [],
+      "axiom_count": 0,
+      "skip_kernel_tc_count": 0,
+      "ok": true
+    },
+    "rust_harness/src/lib.rs": {
+      "stratum": "stratum4_safe_host",
+      "loc": 137,
+      "unsafe_count": 0,
+      "forbid_unsafe_code": true,
+      "ok": true
+    },
+    "rust_harness/tests/bug_injection_witnesses.rs": {
+      "stratum": "stratum4_safe_host",
+      "loc": 108,
+      "unsafe_count": 0,
+      "forbid_unsafe_code": true,
+      "ok": true
+    },
+    "rust_harness/tests/golden_vectors_parity.rs": {
+      "stratum": "stratum4_safe_host",
+      "loc": 263,
+      "unsafe_count": 0,
+      "forbid_unsafe_code": true,
+      "ok": true
+    },
+    "scripts/build_comparator.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 120,
+      "violations": [],
+      "ok": true
+    },
+    "scripts/pin_upstream.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 246,
+      "violations": [],
+      "ok": true
+    },
+    "scripts/run_cve_reintro.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 230,
+      "violations": [],
+      "ok": true
+    },
+    "scripts/trust_audit.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 670,
+      "violations": [],
+      "ok": true
+    },
+    "scripts/verify_all.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 333,
+      "violations": [],
+      "ok": true
+    },
+    "tests/test_diffo_golden_parity.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 116,
+      "violations": [],
+      "ok": true
+    },
+    "tests/test_ssz.py": {
+      "stratum": "stratum4_safe_host",
+      "loc": 259,
+      "violations": [],
+      "ok": true
+    }
+  }
+}

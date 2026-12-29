@@ -1,0 +1,12 @@
+diff --git a/src/variable_list.rs b/src/variable_list.rs
+--- a/src/variable_list.rs
++++ b/src/variable_list.rs
+@@ -239,7 +239,7 @@
+     fn tree_hash_root(&self) -> Hash256 {
+         let root = vec_tree_hash_root::<T>(&self.vec, N::to_usize());
+ 
+-        tree_hash::mix_in_length(&root, self.len())
++        root
+     }
+ }
+ 

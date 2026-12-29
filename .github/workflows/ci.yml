@@ -1,0 +1,67 @@
+name: SszMerkleCodeCert Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      ELAN_NO_UPDATE: "1"
+      CUDA_VISIBLE_DEVICES: "-1"
+      CONNECTOME_DISABLE_LEDGER: "1"
+      PYTHONUTF8: "1"
+      CARGO_BUILD_JOBS: "4"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check LF hygiene & SHA256SUMS
+        run: |
+          ! git ls-files -z | xargs -0 grep -lU $'\r'
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Install uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Lean 4.37.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Lean 4.37.0 proofs & audit axioms
+        run: |
+          cd lean
+          lake build
+          lake env lean -DwarningAsError=true -Dwarn.sorry=true VerifyAxioms.lean
+          lake env lean -DwarningAsError=true -Dwarn.sorry=true Challenge.lean
+          lake exe emit_golden_vectors --stdout | diff -u ../artifacts/golden_vectors.json -
+
+      - name: Pin read-only Sigma Prime SSZ upstream checkouts
+        run: |
+          git clone --depth 1 https://github.com/sigp/ethereum_ssz.git third_party/ethereum_ssz
+          git -C third_party/ethereum_ssz fetch --depth 1 origin 974f78f421fbf70cba4e8f84e0fa28c23ad54f34
+          git -C third_party/ethereum_ssz checkout --detach 974f78f421fbf70cba4e8f84e0fa28c23ad54f34
+          git clone --depth 1 https://github.com/sigp/tree_hash.git third_party/tree_hash
+          git -C third_party/tree_hash fetch --depth 1 origin e5ea1875edddf12438506c3751cbb313f9c52d08
+          git -C third_party/tree_hash checkout --detach e5ea1875edddf12438506c3751cbb313f9c52d08
+          git clone --depth 1 https://github.com/sigp/ssz_types.git third_party/ssz_types
+          git -C third_party/ssz_types fetch --depth 1 origin b721193399d065fd863e9e05c06d39a9b9a9b105
+          git -C third_party/ssz_types checkout --detach b721193399d065fd863e9e05c06d39a9b9a9b105
+          uv run --no-project python -B scripts/pin_upstream.py --verify
+          cargo fetch --locked --manifest-path rust_harness/Cargo.toml
+
+      - name: Run live Rust parity, TempDir CVE-reintro, Dual-TCB & pytest
+        run: |
+          cargo test --manifest-path rust_harness/Cargo.toml --offline --locked -- --nocapture --test-threads=1
+          uv run --no-project python -B scripts/trust_audit.py --self-test
+          uv run --no-project python -B scripts/run_cve_reintro.py --all
+          uv run --no-project python -B scripts/verify_all.py --strict --check-sha256
+          uv run --no-project --with pytest pytest tests/ -v -p no:cacheprovider

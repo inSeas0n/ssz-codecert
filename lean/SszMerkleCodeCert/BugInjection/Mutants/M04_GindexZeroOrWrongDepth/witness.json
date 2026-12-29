@@ -1,0 +1,17 @@
+{
+  "id": "M04",
+  "kind": "Mutants",
+  "slug": "M04_GindexZeroOrWrongDepth",
+  "law_id": "W92I-12",
+  "target_repo": "sigp/tree_hash",
+  "target_file": "tree_hash/src/merkle_hasher.rs",
+  "patch": "mutants/m04_gindex_allow_zero_or_wrong_depth.diff",
+  "expected_witness_token": "WITNESS_M04_GINDEX_DEPTH_OR_LEAF_LIMIT_VIOLATED",
+  "rust_test": "witness_m04_gindex_depth_or_leaf_limit",
+  "lean_disproof": "SszMerkleCodeCert.BugInjection.M04_GindexZeroOrWrongDepth.disproof_buggy_violates_spec",
+  "witness_inputs": {
+    "zero_gindex": 0,
+    "num_leaves_limit": 2,
+    "overflow_chunks": 3
+  }
+}

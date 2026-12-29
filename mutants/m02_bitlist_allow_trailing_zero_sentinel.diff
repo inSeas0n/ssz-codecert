@@ -1,0 +1,18 @@
+diff --git a/ssz/src/bitfield.rs b/ssz/src/bitfield.rs
+--- a/ssz/src/bitfield.rs
++++ b/ssz/src/bitfield.rs
+@@ -200,13 +200,7 @@
+             .highest_set_bit()
+             .ok_or(Error::MissingLengthInformation)?;
+ 
+-        // The length bit should be in the last byte, or else it means we have too many bytes.
+-        if len / 8 + 1 != bytes_len {
+-            return Err(Error::InvalidByteCount {
+-                given: bytes_len,
+-                expected: len / 8 + 1,
+-            });
+-        }
++        let _ = bytes_len;
+ 
+         if len <= Self::max_len() {
+             initial_bitfield

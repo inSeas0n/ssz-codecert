@@ -1,0 +1,20 @@
+# Read-only upstream checkouts (pinned via artifacts/upstream_pin.json)
+/third_party/
+
+# Lean / Lake build outputs
+lean/.lake/
+
+# Rust / Cargo build outputs
+rust_harness/target/
+target/
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

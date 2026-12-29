@@ -1,0 +1,18 @@
+{
+  "id": "M01",
+  "kind": "Mutants",
+  "slug": "M01_SszNonMonotonicOrGapOffset",
+  "law_id": "W92I-09",
+  "target_repo": "sigp/ethereum_ssz",
+  "target_file": "ssz/src/decode.rs",
+  "patch": "mutants/m01_ssz_allow_non_monotonic_or_gap_offset.diff",
+  "expected_witness_token": "WITNESS_M01_SSZ_NON_MONOTONIC_OR_GAP_OFFSET_ACCEPTED",
+  "rust_test": "witness_m01_ssz_non_monotonic_or_gap_offset",
+  "lean_disproof": "SszMerkleCodeCert.BugInjection.M01_SszNonMonotonicOrGapOffset.disproof_buggy_violates_spec",
+  "witness_inputs": {
+    "fixed_len": 12,
+    "total_len": 32,
+    "gap_offsets": [16, 20, 24],
+    "decreasing_offsets": [12, 24, 20]
+  }
+}

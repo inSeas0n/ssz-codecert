@@ -1,0 +1,128 @@
+{
+  "schema_version": "cve-reintro-spec-v1",
+  "project": "SszMerkleCodeCert",
+  "upstream_target": "sigp/ethereum_ssz@974f78f421fbf70cba4e8f84e0fa28c23ad54f34",
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    "target",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv"
+  ],
+  "cases": [
+    {
+      "id": "M01",
+      "kind": "Mutants",
+      "slug": "M01_SszNonMonotonicOrGapOffset",
+      "title": "SSZ Variable-Length Non-Monotonic or Gap-Skipping Offset Decoding Mutant",
+      "patch": "mutants/m01_ssz_allow_non_monotonic_or_gap_offset.diff",
+      "patch_sha256": "cb1bc73c0d544866d81650df61dbce723d297414780c9a9d38071b1753998ef9",
+      "patch_cwd": "third_party/ethereum_ssz",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M01",
+        "--repo",
+        ".",
+        "--token",
+        "WITNESS_M01_SSZ_NON_MONOTONIC_OR_GAP_OFFSET_ACCEPTED",
+        "--test",
+        "witness_m01_ssz_non_monotonic_or_gap_offset"
+      ],
+      "expected_witness_token": "WITNESS_M01_SSZ_NON_MONOTONIC_OR_GAP_OFFSET_ACCEPTED",
+      "expected_tokens": [
+        "WITNESS_M01_SSZ_NON_MONOTONIC_OR_GAP_OFFSET_ACCEPTED"
+      ],
+      "rust_test": "witness_m01_ssz_non_monotonic_or_gap_offset",
+      "lean_disproof": "SszMerkleCodeCert.BugInjection.M01_SszNonMonotonicOrGapOffset.disproof_buggy_violates_spec"
+    },
+    {
+      "id": "M02",
+      "kind": "Mutants",
+      "slug": "M02_BitlistTrailingZeroSentinel",
+      "title": "SSZ Bitlist[N] Trailing-Zero Sentinel Byte Canonicality Bypass Mutant",
+      "patch": "mutants/m02_bitlist_allow_trailing_zero_sentinel.diff",
+      "patch_sha256": "524574dd361ea92df2e2f54e9826391b130b9c11a4c6a56d872a00d223fce3b4",
+      "patch_cwd": "third_party/ethereum_ssz",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M02",
+        "--repo",
+        ".",
+        "--token",
+        "WITNESS_M02_BITLIST_TRAILING_ZERO_SENTINEL_ACCEPTED",
+        "--test",
+        "witness_m02_bitlist_trailing_zero_sentinel"
+      ],
+      "expected_witness_token": "WITNESS_M02_BITLIST_TRAILING_ZERO_SENTINEL_ACCEPTED",
+      "expected_tokens": [
+        "WITNESS_M02_BITLIST_TRAILING_ZERO_SENTINEL_ACCEPTED"
+      ],
+      "rust_test": "witness_m02_bitlist_trailing_zero_sentinel",
+      "lean_disproof": "SszMerkleCodeCert.BugInjection.M02_BitlistTrailingZeroSentinel.disproof_buggy_violates_spec"
+    },
+    {
+      "id": "M03",
+      "kind": "Mutants",
+      "slug": "M03_TreeHashSkipMixInLength",
+      "title": "VariableList tree_hash_root Missing mix_in_length Second-Preimage Collision Mutant",
+      "patch": "mutants/m03_tree_hash_skip_mix_in_length.diff",
+      "patch_sha256": "7e2cb75804a1464f056801396f3f8acc355c022970e4d7d62a4b92cfddd3baf9",
+      "patch_cwd": "third_party/ssz_types",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M03",
+        "--repo",
+        ".",
+        "--token",
+        "WITNESS_M03_TREE_HASH_SKIP_MIX_IN_LENGTH_COLLISION",
+        "--test",
+        "witness_m03_tree_hash_skip_mix_in_length"
+      ],
+      "expected_witness_token": "WITNESS_M03_TREE_HASH_SKIP_MIX_IN_LENGTH_COLLISION",
+      "expected_tokens": [
+        "WITNESS_M03_TREE_HASH_SKIP_MIX_IN_LENGTH_COLLISION"
+      ],
+      "rust_test": "witness_m03_tree_hash_skip_mix_in_length",
+      "lean_disproof": "SszMerkleCodeCert.BugInjection.M03_TreeHashSkipMixInLength.disproof_buggy_violates_spec"
+    },
+    {
+      "id": "M04",
+      "kind": "Mutants",
+      "slug": "M04_GindexZeroOrWrongDepth",
+      "title": "MerkleHasher::with_leaves Generalized-Index Depth Shift & Leaf-Limit Overflow Mutant",
+      "patch": "mutants/m04_gindex_allow_zero_or_wrong_depth.diff",
+      "patch_sha256": "ac9d867b1399bd1193cdac186afd9ff83ef25270e317e02d7190f496489b3fdd",
+      "patch_cwd": "third_party/tree_hash",
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M04",
+        "--repo",
+        ".",
+        "--token",
+        "WITNESS_M04_GINDEX_DEPTH_OR_LEAF_LIMIT_VIOLATED",
+        "--test",
+        "witness_m04_gindex_depth_or_leaf_limit"
+      ],
+      "expected_witness_token": "WITNESS_M04_GINDEX_DEPTH_OR_LEAF_LIMIT_VIOLATED",
+      "expected_tokens": [
+        "WITNESS_M04_GINDEX_DEPTH_OR_LEAF_LIMIT_VIOLATED"
+      ],
+      "rust_test": "witness_m04_gindex_depth_or_leaf_limit",
+      "lean_disproof": "SszMerkleCodeCert.BugInjection.M04_GindexZeroOrWrongDepth.disproof_buggy_violates_spec"
+    }
+  ]
+}

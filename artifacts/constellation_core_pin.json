@@ -1,0 +1,9 @@
+{
+  "schema_version": "constellation-core-pin-v1",
+  "source_repo": "constellation-core",
+  "source_ref": "feat/v3.0.0-verirefine-grand-unification@f0c9789",
+  "version": "3.0.0",
+  "vendored_path": "lean/Vendor/ConstellationCoreSingle.lean",
+  "bytes": 1186139,
+  "sha256": "0913be806d54483676e3aad9579486d5737421653eecd404dbee34c8b7ff178e"
+}

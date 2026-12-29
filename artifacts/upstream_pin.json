@@ -1,0 +1,153 @@
+{
+  "schema_version": "upstream-pin-v1",
+  "project": "sigp/ethereum_ssz",
+  "upstream_url": "https://github.com/sigp/ethereum_ssz.git",
+  "branch": "main",
+  "commit_sha": "974f78f421fbf70cba4e8f84e0fa28c23ad54f34",
+  "commit_date": "2026-09-22T11:16:33+10:00",
+  "crate_version": "0.10.4",
+  "license": "Apache-2.0",
+  "hash_normalization": "lf-canonical-sha256",
+  "workspace_crates": {
+    "ethereum_ssz": "0.10.4",
+    "tree_hash": "0.12.1",
+    "ssz_types": "0.14.1"
+  },
+  "companion_repos": {
+    "ethereum_ssz": {
+      "project": "sigp/ethereum_ssz",
+      "upstream_url": "https://github.com/sigp/ethereum_ssz.git",
+      "branch": "main",
+      "commit_sha": "974f78f421fbf70cba4e8f84e0fa28c23ad54f34",
+      "commit_date": "2026-09-22T11:16:33+10:00",
+      "crate_version": "0.10.4",
+      "license": "Apache-2.0",
+      "files": [
+        "Cargo.toml",
+        "ssz/Cargo.toml",
+        "ssz/src/lib.rs",
+        "ssz/src/decode.rs",
+        "ssz/src/decode/impls.rs",
+        "ssz/src/decode/try_from_iter.rs",
+        "ssz/src/encode.rs",
+        "ssz/src/encode/impls.rs",
+        "ssz/src/bitfield.rs",
+        "ssz/src/bitfield/progressive.rs",
+        "ssz/src/union_selector.rs"
+      ],
+      "file_sha256": {
+        "Cargo.toml": "3b3f78bfaec558d3aa55b3a26441f4352ad93f7f73df395e2e0447150a3ef68b",
+        "ssz/Cargo.toml": "513574bb8bf1aca0c2af786a019b39b65627bb83aea355c4a4c4c5c21b8b4aac",
+        "ssz/src/lib.rs": "bcdfd7982937efc5cc31048458f93197a952b6eb6259b62fe4581bbe80ecbb5c",
+        "ssz/src/decode.rs": "74f47476f879e165e3519fc3467abfc687478b029ab1a9e850813c9e8c9fedb8",
+        "ssz/src/decode/impls.rs": "f742d7614f2d4b63a6c5a18d652be46d5ee7a36d03fdc7bab739a7ced2d23f72",
+        "ssz/src/decode/try_from_iter.rs": "c3f762ed839805d2f83703d1e670f8b47351f53ecb0f83fa7f50314cbee1f15f",
+        "ssz/src/encode.rs": "a155b8ab5d133783896f1d216423c75761a1a977acb8b8a525eab06450c0cc1a",
+        "ssz/src/encode/impls.rs": "f886c496d61a60ab9683cb21d6cd8218164840f9e49fed3989ea0e241075a7f8",
+        "ssz/src/bitfield.rs": "70a29c8c6d2801206d5985acf5e47baa93d1653e5f244ef65b3169b2069f0577",
+        "ssz/src/bitfield/progressive.rs": "0b890e9cc44ff6a7829f213019d91a90325dc4ff701b84cbed9f53cbbb6cb904",
+        "ssz/src/union_selector.rs": "d4a21350c278ca2199781d09a5932080545e068a2b97e789a7e701381d4aaad9"
+      }
+    },
+    "tree_hash": {
+      "project": "sigp/tree_hash",
+      "upstream_url": "https://github.com/sigp/tree_hash.git",
+      "branch": "main",
+      "commit_sha": "e5ea1875edddf12438506c3751cbb313f9c52d08",
+      "commit_date": "2026-09-01T23:51:47+10:00",
+      "crate_version": "0.12.1",
+      "license": "Apache-2.0",
+      "files": [
+        "Cargo.toml",
+        "tree_hash/Cargo.toml",
+        "tree_hash/src/lib.rs",
+        "tree_hash/src/merkle_hasher.rs",
+        "tree_hash/src/merkleize_padded.rs",
+        "tree_hash/src/merkleize_standard.rs",
+        "tree_hash/src/impls.rs"
+      ],
+      "file_sha256": {
+        "Cargo.toml": "e210903feb338eef00929741c7ba2472169c9d075a2f3a6c6bf94182ed0be7da",
+        "tree_hash/Cargo.toml": "3dec998ac1195eff325a27273d5ae1665055f360787e6142483d89e72b4f43a3",
+        "tree_hash/src/lib.rs": "be1a16009752f79858f88990b07954da13337ae348448024a00e2e0eeb54eaa3",
+        "tree_hash/src/merkle_hasher.rs": "33f901760ca734444f8509e7048851dd907464c919b3f4610d776f1e6421fb4b",
+        "tree_hash/src/merkleize_padded.rs": "8d4e49a75d6b2be9c5983284f6016863e64ace197ce93fb842aea0256063e444",
+        "tree_hash/src/merkleize_standard.rs": "5decb662d50caeacf7061ae4b3d2fe38a3382646f417848c7282802a9d161f80",
+        "tree_hash/src/impls.rs": "9089e1b633d43eb6831999479d1962c1b795ff9920628c3ed049994de7ec0b6e"
+      }
+    },
+    "ssz_types": {
+      "project": "sigp/ssz_types",
+      "upstream_url": "https://github.com/sigp/ssz_types.git",
+      "branch": "main",
+      "commit_sha": "b721193399d065fd863e9e05c06d39a9b9a9b105",
+      "commit_date": "2026-12-11T16:48:48+04:00",
+      "crate_version": "0.14.1",
+      "license": "Apache-2.0",
+      "files": [
+        "Cargo.toml",
+        "src/lib.rs",
+        "src/variable_list.rs",
+        "src/fixed_vector.rs",
+        "src/tree_hash.rs"
+      ],
+      "file_sha256": {
+        "Cargo.toml": "16bca22d4a455039d875fe4cfbb9cc7a2288a6d8d354de3bd9f695c722891b42",
+        "src/lib.rs": "3177d638a17f267461c6d891a06d05ff68104a4f0a2a8c4cd3677520f00719bd",
+        "src/variable_list.rs": "43cdb2a9f892a6022d3a43c65ab040c9f836b0f2e384543fa8e2514c9f9c7f2f",
+        "src/fixed_vector.rs": "e7c91cfb8e793f7b4c6f108d3a1aa2241f6568f8c45fe16ac20655fc6c4498db",
+        "src/tree_hash.rs": "19c7691b14ea4a20db4da0252f26f53c27a75ebed820847b415f8075aee07f6e"
+      }
+    }
+  },
+  "files": [
+    "ethereum_ssz/Cargo.toml",
+    "ethereum_ssz/ssz/Cargo.toml",
+    "ethereum_ssz/ssz/src/lib.rs",
+    "ethereum_ssz/ssz/src/decode.rs",
+    "ethereum_ssz/ssz/src/decode/impls.rs",
+    "ethereum_ssz/ssz/src/decode/try_from_iter.rs",
+    "ethereum_ssz/ssz/src/encode.rs",
+    "ethereum_ssz/ssz/src/encode/impls.rs",
+    "ethereum_ssz/ssz/src/bitfield.rs",
+    "ethereum_ssz/ssz/src/bitfield/progressive.rs",
+    "ethereum_ssz/ssz/src/union_selector.rs",
+    "tree_hash/Cargo.toml",
+    "tree_hash/tree_hash/Cargo.toml",
+    "tree_hash/tree_hash/src/lib.rs",
+    "tree_hash/tree_hash/src/merkle_hasher.rs",
+    "tree_hash/tree_hash/src/merkleize_padded.rs",
+    "tree_hash/tree_hash/src/merkleize_standard.rs",
+    "tree_hash/tree_hash/src/impls.rs",
+    "ssz_types/Cargo.toml",
+    "ssz_types/src/lib.rs",
+    "ssz_types/src/variable_list.rs",
+    "ssz_types/src/fixed_vector.rs",
+    "ssz_types/src/tree_hash.rs"
+  ],
+  "file_sha256": {
+    "ethereum_ssz/Cargo.toml": "3b3f78bfaec558d3aa55b3a26441f4352ad93f7f73df395e2e0447150a3ef68b",
+    "ethereum_ssz/ssz/Cargo.toml": "513574bb8bf1aca0c2af786a019b39b65627bb83aea355c4a4c4c5c21b8b4aac",
+    "ethereum_ssz/ssz/src/lib.rs": "bcdfd7982937efc5cc31048458f93197a952b6eb6259b62fe4581bbe80ecbb5c",
+    "ethereum_ssz/ssz/src/decode.rs": "74f47476f879e165e3519fc3467abfc687478b029ab1a9e850813c9e8c9fedb8",
+    "ethereum_ssz/ssz/src/decode/impls.rs": "f742d7614f2d4b63a6c5a18d652be46d5ee7a36d03fdc7bab739a7ced2d23f72",
+    "ethereum_ssz/ssz/src/decode/try_from_iter.rs": "c3f762ed839805d2f83703d1e670f8b47351f53ecb0f83fa7f50314cbee1f15f",
+    "ethereum_ssz/ssz/src/encode.rs": "a155b8ab5d133783896f1d216423c75761a1a977acb8b8a525eab06450c0cc1a",
+    "ethereum_ssz/ssz/src/encode/impls.rs": "f886c496d61a60ab9683cb21d6cd8218164840f9e49fed3989ea0e241075a7f8",
+    "ethereum_ssz/ssz/src/bitfield.rs": "70a29c8c6d2801206d5985acf5e47baa93d1653e5f244ef65b3169b2069f0577",
+    "ethereum_ssz/ssz/src/bitfield/progressive.rs": "0b890e9cc44ff6a7829f213019d91a90325dc4ff701b84cbed9f53cbbb6cb904",
+    "ethereum_ssz/ssz/src/union_selector.rs": "d4a21350c278ca2199781d09a5932080545e068a2b97e789a7e701381d4aaad9",
+    "tree_hash/Cargo.toml": "e210903feb338eef00929741c7ba2472169c9d075a2f3a6c6bf94182ed0be7da",
+    "tree_hash/tree_hash/Cargo.toml": "3dec998ac1195eff325a27273d5ae1665055f360787e6142483d89e72b4f43a3",
+    "tree_hash/tree_hash/src/lib.rs": "be1a16009752f79858f88990b07954da13337ae348448024a00e2e0eeb54eaa3",
+    "tree_hash/tree_hash/src/merkle_hasher.rs": "33f901760ca734444f8509e7048851dd907464c919b3f4610d776f1e6421fb4b",
+    "tree_hash/tree_hash/src/merkleize_padded.rs": "8d4e49a75d6b2be9c5983284f6016863e64ace197ce93fb842aea0256063e444",
+    "tree_hash/tree_hash/src/merkleize_standard.rs": "5decb662d50caeacf7061ae4b3d2fe38a3382646f417848c7282802a9d161f80",
+    "tree_hash/tree_hash/src/impls.rs": "9089e1b633d43eb6831999479d1962c1b795ff9920628c3ed049994de7ec0b6e",
+    "ssz_types/Cargo.toml": "16bca22d4a455039d875fe4cfbb9cc7a2288a6d8d354de3bd9f695c722891b42",
+    "ssz_types/src/lib.rs": "3177d638a17f267461c6d891a06d05ff68104a4f0a2a8c4cd3677520f00719bd",
+    "ssz_types/src/variable_list.rs": "43cdb2a9f892a6022d3a43c65ab040c9f836b0f2e384543fa8e2514c9f9c7f2f",
+    "ssz_types/src/fixed_vector.rs": "e7c91cfb8e793f7b4c6f108d3a1aa2241f6568f8c45fe16ac20655fc6c4498db",
+    "ssz_types/src/tree_hash.rs": "19c7691b14ea4a20db4da0252f26f53c27a75ebed820847b415f8075aee07f6e"
+  }
+}

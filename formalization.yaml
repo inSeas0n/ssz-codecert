@@ -1,0 +1,96 @@
+version: "v0.4"
+
+project:
+  name: "SszMerkleCodeCert"
+  description: "Pure-Init Lean 4.37.0 formal verification, live #![forbid(unsafe_code)] Rust differential parity (128/128), and 4/4 isolated TemporaryDirectory mutant reintroduction for Sigma Prime's Ethereum SSZ & Merkleization stack (sigp/ethereum_ssz v0.10.4 @ 974f78f4, sigp/tree_hash v0.12.1 @ e5ea1875, sigp/ssz_types v0.14.1 @ b7211933)."
+  repository: "https://github.com/inSeas0n/ssz-codecert"
+  license: "MIT"
+  lean_version: "4.37.0"
+  mathlib: false
+  comparator: "comparator.json"
+
+classification:
+  domain: "security"
+  subdomain: "consensus-serialization-and-merkleization"
+  target_project: "sigp/ethereum_ssz"
+  target_version: "0.10.4"
+  target_commit: "974f78f421fbf70cba4e8f84e0fa28c23ad54f34"
+  target_license: "Apache-2.0"
+
+sources:
+  - title: "Ethereum Consensus Specifications: SimpleSerialize (SSZ) & Merkle Proofs"
+    authors: ["Ethereum Foundation Consensus Spec Contributors"]
+    url: "https://github.com/ethereum/consensus-specs"
+  - title: "Combining GHOST and Casper"
+    authors: ["Vitalik Buterin", "Diego Hernandez", "Thor Kamphefner", "Khiem Pham", "Zhi Qiao", "Danny Ryan", "Juhyeok Sin", "Ying Wang", "Yan X Zhang"]
+    year: 2020
+    arxiv: "2003.03052"
+    url: "https://arxiv.org/abs/2003.03052"
+  - title: "A Digital Signature Based on a Conventional Encryption Function"
+    authors: ["Ralph C. Merkle"]
+    venue: "CRYPTO 1987, LNCS 293"
+    year: 1987
+  - title: "ethereum_ssz, tree_hash, and ssz_types: Rust SSZ & Merkleization for Lighthouse"
+    authors: ["Sigma Prime Pty Ltd"]
+    url: "https://github.com/sigp/ethereum_ssz"
+
+related_formalizations:
+  - name: "passive-quantum-memory (Palomar Formalization Convention)"
+    repository: "https://github.com/pmhayden/passive-quantum-memory"
+    arxiv: "2611.21749"
+    relationship: "other"
+  - name: "ConstellationCore v3.0.0"
+    repository: "https://github.com/inSeas0n/constellation-core"
+    relationship: "builds-on"
+
+automation:
+  verification_command: "python -B scripts/verify_all.py --strict"
+  lean_pos_files: 29
+  lean_neg_files: 6
+  golden_vectors: 128
+  cve_reintro_cases: 4
+  axiom_ceiling: ["propext"]
+
+status:
+  sorry_count: 0
+  theorem_count: 93
+  zero_axiom_count: 69
+  propext_only_count: 24
+  challenge_theorem_count: 84
+  main_results:
+    - declaration: "SszMerkleCodeCert.Proofs.sszCanonicalOffsets_sound"
+      file: "lean/SszMerkleCodeCert/Proofs/SszOffsetsProofs.lean"
+      axioms: []
+      description: "Canonical variable-length SSZ offset validation enforces off_0 == fixed_len, monotonicity, upper bound <= total_len, and exact zero-gap partition."
+    - declaration: "SszMerkleCodeCert.Proofs.sszPartitionSpan_exact_of_valid"
+      file: "lean/SszMerkleCodeCert/Proofs/SszOffsetsProofs.lean"
+      axioms: []
+      description: "Every accepted SSZ offset table of arbitrary length induces an exact zero-gap byte partition summing to total_len."
+    - declaration: "SszMerkleCodeCert.Proofs.sszBitlistSentinelCanonical_sound"
+      file: "lean/SszMerkleCodeCert/Proofs/BitlistProofs.lean"
+      axioms: []
+      description: "SSZ Bitlist[N] rejects empty inputs, trailing 0x00 sentinel bytes, out-of-range bytes, and bit-lengths exceeding N while accepting canonical [0x01]."
+    - declaration: "SszMerkleCodeCert.Proofs.merkleizePow2AndMixInLen_sound"
+      file: "lean/SszMerkleCodeCert/Proofs/MerkleizeProofs.lean"
+      axioms: []
+      description: "SSZ merkleize(chunks, limit) enforces chunks <= limit, minimal power-of-2 padding capacity, and injective mix_in_length separation."
+    - declaration: "SszMerkleCodeCert.Proofs.generalizedIndexBranchSound_sound"
+      file: "lean/SszMerkleCodeCert/Proofs/GindexProofs.lean"
+      axioms: ["propext"]
+      description: "Generalized-index g >= 1 satisfies exact floor(log2(g)) depth, strict parent descent g / 2 < g, reachability safety (never reaches 0), and branch length soundness."
+    - declaration: "SszMerkleCodeCert.Proofs.merkleHasherLeafCapacity_eq_nextPow2"
+      file: "lean/SszMerkleCodeCert/Proofs/GindexProofs.lean"
+      axioms: ["propext"]
+      description: "MerkleHasher::with_leaves(n) leaf capacity 2^(floor(log2(nextPow2 n))) equals nextPow2 n universally."
+    - declaration: "SszMerkleCodeCert.Proofs.ssz_merkle_end_to_end_security_sound"
+      file: "lean/SszMerkleCodeCert/Proofs/CompositionalProofs.lean"
+      axioms: ["propext"]
+      description: "Compositional end-to-end crown binding all four Ethereum Consensus SSZ & Merkleization Tier-1 specifications simultaneously."
+    - declaration: "SszMerkleCodeCert.Proofs.ssz_merkle_nonvacuity_full_spec_inhabited"
+      file: "lean/SszMerkleCodeCert/Proofs/CompositionalProofs.lean"
+      axioms: ["propext"]
+      description: "Full-spec ESC-05 non-vacuity inhabitant instantiating every Tier-1 security predicate simultaneously."
+    - declaration: "SszMerkleCodeCert.BugInjection.all_bug_slots_pass"
+      file: "lean/SszMerkleCodeCert/BugInjection/All.lean"
+      axioms: []
+      description: "All 4 dynamically computed BugInjection mutant slots (M01..M04) pass via ConstellationCore.BugCert.allSlotsPass."
