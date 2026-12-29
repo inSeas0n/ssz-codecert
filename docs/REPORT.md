@@ -29,15 +29,15 @@ All definitions referenced in theorem statements live strictly under `lean/SszMe
 
 | Theorem | Module | Axioms | Verified Property |
 | :--- | :--- | :--- | :--- |
-| `SszMerkleCodeCert.Proofs.sszCanonicalOffsets_sound` | `SszOffsetsProofs` | `[]` | Full Tier-1 `SszCanonicalOffsetsSpec` soundness & liveness |
-| `SszMerkleCodeCert.Proofs.sszPartitionSpan_exact_of_valid` | `SszOffsetsProofs` | `[]` | Arbitrary-length zero-gap partition sums to `totalLen` |
+| `SszMerkleCodeCert.Proofs.sszCanonicalOffsets_sound` | `SszOffsetsProofs` | `[propext]` | Full Tier-1 `SszCanonicalOffsetsSpec` soundness & liveness |
+| `SszMerkleCodeCert.Proofs.sszPartitionSpan_exact_of_valid` | `SszOffsetsProofs` | `[propext]` | Arbitrary-length zero-gap partition sums to `totalLen` |
 | `SszMerkleCodeCert.Proofs.sanitizeOffset_rejects_skip_variable` | `SszOffsetsProofs` | `[]` | Rejects `off_0 > fixedLen` (`OffsetSkipsVariableBytes`) |
 | `SszMerkleCodeCert.Proofs.sanitizeOffset_rejects_decreasing` | `SszOffsetsProofs` | `[]` | Rejects `prev > offset` (`OffsetsAreDecreasing`) |
 | `SszMerkleCodeCert.Proofs.sszBitlistSentinelCanonical_sound` | `BitlistProofs` | `[]` | Full Tier-1 `SszBitlistSentinelCanonicalSpec` soundness & liveness |
 | `SszMerkleCodeCert.Proofs.checkBitlist_rejects_trailing_zero` | `BitlistProofs` | `[]` | Rejects every `prefixBytes ++ [0]` non-canonical sentinel |
-| `SszMerkleCodeCert.Proofs.bitlistEncodedByteLen_eq_div_add_one` | `BitlistProofs` | `[]` | Proves `bitlistEncodedByteLen L = L / 8 + 1` matching `bitfield.rs` |
-| `SszMerkleCodeCert.Proofs.merkleizePow2AndMixInLen_sound` | `MerkleizeProofs` | `[]` | Full Tier-1 `MerkleizePow2AndMixInLenSpec` soundness & liveness |
-| `SszMerkleCodeCert.Proofs.nextPow2_bounds_and_isPow2` | `MerkleizeProofs` | `[]` | Universal `1 <= nextPow2 n`, `n <= nextPow2 n`, `isPow2 (nextPow2 n)` |
+| `SszMerkleCodeCert.Proofs.bitlistEncodedByteLen_eq_div_add_one` | `BitlistProofs` | `[propext]` | Proves `bitlistEncodedByteLen L = L / 8 + 1` matching `bitfield.rs` |
+| `SszMerkleCodeCert.Proofs.merkleizePow2AndMixInLen_sound` | `MerkleizeProofs` | `[propext]` | Full Tier-1 `MerkleizePow2AndMixInLenSpec` soundness & liveness |
+| `SszMerkleCodeCert.Proofs.nextPow2_bounds_and_isPow2` | `MerkleizeProofs` | `[propext]` | Universal `1 <= nextPow2 n`, `n <= nextPow2 n`, `isPow2 (nextPow2 n)` |
 | `SszMerkleCodeCert.Proofs.nextPow2_minimal` | `MerkleizeProofs` | `[]` | Tight power-of-2 padding: `n >= 2 -> nextPow2 n < 2 * n` |
 | `SszMerkleCodeCert.Proofs.mixInLength_anti_collision` | `MerkleizeProofs` | `[]` | Universal injectivity of `mix_in_length` across distinct lengths |
 | `SszMerkleCodeCert.Proofs.variableListRoot_separates_zero_lists` | `MerkleizeProofs` | `[]` | `[0]` (len `1`) and `[0, 0]` (len `2`) produce distinct roots |
@@ -47,7 +47,7 @@ All definitions referenced in theorem statements live strictly under `lean/SszMe
 | `SszMerkleCodeCert.Proofs.merkleHasherLeafCapacity_eq_nextPow2` | `GindexProofs` | `[propext]` | `MerkleHasher::with_leaves(n)` capacity equals `nextPow2 n` |
 | `SszMerkleCodeCert.Proofs.ssz_merkle_end_to_end_security_sound` | `CompositionalProofs` | `[propext]` | Compositional crown binding all four Tier-1 specifications |
 | `SszMerkleCodeCert.Proofs.ssz_merkle_nonvacuity_full_spec_inhabited` | `CompositionalProofs` | `[propext]` | Full-spec ESC-05 non-vacuity inhabitant |
-| `SszMerkleCodeCert.Proofs.golden_vectors_total_128` | `CompositionalProofs` | `[]` | Exact cardinality `128` (`64` accept, `64` reject, `100%` Lean match) |
+| `SszMerkleCodeCert.Proofs.golden_vectors_total_128` | `CompositionalProofs` | `[propext]` | Exact cardinality `128` (`64` accept, `64` reject, `100%` Lean match) |
 | `SszMerkleCodeCert.BugInjection.all_bug_slots_pass` | `BugInjection.All` | `[]` | All `4/4` live-evaluated mutant slots pass `ConstellationCore.BugCert.allSlotsPass` |
 
 ### Six Failing Negative Controls (`lean/neg/neg_01..06_*.lean`)
@@ -63,7 +63,7 @@ All six lowercase negative controls invoke actual Tier-2 predicates and fail und
 
 ## 4. Live Safe-Rust Parity (`128/128`) & Isolated TempDir Mutant Reintroduction (`4/4`)
 
-`rust_harness/` (`#![forbid(unsafe_code)]`, `0` `unsafe` blocks) links directly via Cargo path dependencies and `[patch.crates-io]` to the read-only `third_party/{ethereum_ssz,tree_hash,ssz_types}` checkouts (`100%` direct public crate API linkage, `0` `build.rs` source extractions):
+`rust_harness/` (`#![forbid(unsafe_code)]`, `0` `unsafe` blocks) links directly via Cargo path dependencies and `[patch.crates-io]` to the read-only `third_party/{ethereum_ssz,tree_hash,ssz_types}` checkouts (`0` `build.rs` source extractions; Domains 1–3 [`96/128` vectors] and all `4/4` mutant witnesses invoke live public `sigp/*` APIs directly, while Domain 4 [`GIX-01..32`] verifies live `tree_hash::merkle_root` subtrees and `ethereum_hashing::hash32_concat` through the harness's `#![forbid(unsafe_code)]` reference verifier `verify_live_merkle_branch` in `rust_harness/src/lib.rs`, as `sigp/tree_hash` keeps `get_depth`/`get_parent` private and exports no public Merkle branch verifier; see `docs/TRUSTED_BASE.md` §5–§6):
 
 - **128/128 Differential Parity (`golden_vectors_parity.rs`)**: `32` `ssz_offsets` (`OFF-01..32`), `32` `bitlist_sentinel` (`BIT-01..32`), `32` `merkleize_mixin` (`MRK-01..32`), and `32` `gindex_branch` (`GIX-01..32`), strictly balanced `64` accept + `64` reject (`agreement_rate = 1.000000`, `pearson_r = 1.000000`, `mismatches = 0`). `tests/test_diffo_golden_parity.py` additionally flips **both** `lean_accept` and `expected_accept` on live accept (`OFF-01`) and reject (`BIT-21`) rows to prove the harness fails closed (`FAIL_PARITY_MISMATCH`) against mutated expectations.
 - **4/4 Isolated `TemporaryDirectory()` Mutants (`bug_injection_witnesses.rs` & `mutants/m01..m04.diff`)**:
@@ -78,4 +78,4 @@ All six lowercase negative controls invoke actual Tier-2 predicates and fail und
 2. Sigma Prime Pty Ltd. *`ethereum_ssz` (v0.10.4), `tree_hash` (v0.12.1), and `ssz_types` (v0.14.1)*. GitHub repositories: <https://github.com/sigp/ethereum_ssz>, <https://github.com/sigp/tree_hash>, <https://github.com/sigp/ssz_types>.
 3. Vitalik Buterin, Diego Hernandez, Thor Kamphefner, Khiem Pham, Zhi Qiao, Danny Ryan, Juhyeok Sin, Ying Wang, and Yan X Zhang. *Combining GHOST and Casper*. arXiv:2003.03052 (2020). <https://arxiv.org/abs/2003.03052>.
 4. Ralph C. Merkle. *A Digital Signature Based on a Conventional Encryption Function*. Advances in Cryptology — CRYPTO '87, Lecture Notes in Computer Science, vol. 293, pp. 369–378, Springer (1987).
-5. Patrick Hayden et al. *Passive Quantum Memory (Palomar Formalization Convention)*. arXiv:2611.21749 (2026). <https://github.com/pmhayden/passive-quantum-memory>.
+5. Patrick Hayden. *Robust Passive Quantum Memory in Three Dimensions, Part I: Thermal and Zero-Temperature Perturbative Stability*. arXiv:2611.21749 (2026). <https://arxiv.org/abs/2611.21749> (accompanying Palomar Lean 4 repository: <https://github.com/pmhayden/passive-quantum-memory>).

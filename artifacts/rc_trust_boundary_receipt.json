@@ -4,6 +4,7 @@
   "passed": true,
   "verdict": "PASS_BOUNDARY_WITHIN_BUDGET",
   "repo": "ssz-codecert",
+  "repo_root": "ssz-codecert",
   "max_unverified_ratio": 0.05,
   "fail_on_sorry": true,
   "files_scanned": 39,

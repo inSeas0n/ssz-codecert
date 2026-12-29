@@ -1,6 +1,6 @@
 /-
-  SszMerkleCodeCert.Proofs.GindexProofs — Constructive Zero-Axiom Proofs for SSZ Generalized Indices
-  Pure-Init Lean 4.37.0 (zero local definitions -> Kernel #6 PASS_TRUSTED_CLOSURE, zero axioms).
+  SszMerkleCodeCert.Proofs.GindexProofs — Constructive Proofs for SSZ Generalized Indices
+  Pure-Init Lean 4.37.0 (zero local definitions -> Kernel #6 PASS_TRUSTED_CLOSURE, <= {propext}).
 -/
 
 import SszMerkleCodeCert.Spec.GindexModel

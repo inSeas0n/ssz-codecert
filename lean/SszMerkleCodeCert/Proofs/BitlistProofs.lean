@@ -1,6 +1,6 @@
 /-
-  SszMerkleCodeCert.Proofs.BitlistProofs — Constructive Zero-Axiom Proofs for SSZ `Bitlist[N]`
-  Pure-Init Lean 4.37.0 (zero local definitions -> Kernel #6 PASS_TRUSTED_CLOSURE, zero axioms).
+  SszMerkleCodeCert.Proofs.BitlistProofs — Constructive Proofs for SSZ `Bitlist[N]`
+  Pure-Init Lean 4.37.0 (zero local definitions -> Kernel #6 PASS_TRUSTED_CLOSURE, <= {propext}).
 -/
 
 import SszMerkleCodeCert.Spec.BitlistModel

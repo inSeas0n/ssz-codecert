@@ -1,0 +1,312 @@
+[
+  {
+    "ref_id": "ref-1",
+    "status": "CORRECT",
+    "matched_source": "web_search",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Ethereum Consensus Specifications: SimpleSerialize (SSZ) and Merkle Proofs",
+        "found": "Ethereum Consensus Specifications (SimpleSerialize SSZ & Merkle Proofs)"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "",
+            "Ethereum Foundation Consensus Spec Contributors",
+            "organization"
+          ]
+        ],
+        "found": [
+          "Ethereum Foundation Consensus Spec Contributors"
+        ]
+      },
+      "year": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": null,
+    "crossref_doi": null,
+    "arxiv_id": null,
+    "source_urls": [
+      "https://github.com/ethereum/consensus-specs"
+    ]
+  },
+  {
+    "ref_id": "ref-2",
+    "status": "CORRECT",
+    "matched_source": "web_search",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "ethereum_ssz (v0.10.4), tree_hash (v0.12.1), and ssz_types (v0.14.1)",
+        "found": "sigp/ethereum_ssz, sigp/tree_hash, sigp/ssz_types"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "",
+            "Sigma Prime Pty Ltd",
+            "organization"
+          ]
+        ],
+        "found": [
+          "Sigma Prime Pty Ltd"
+        ]
+      },
+      "year": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": null,
+    "crossref_doi": null,
+    "arxiv_id": null,
+    "source_urls": [
+      "https://github.com/sigp/ethereum_ssz",
+      "https://github.com/sigp/tree_hash",
+      "https://github.com/sigp/ssz_types"
+    ]
+  },
+  {
+    "ref_id": "ref-3",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Combining GHOST and Casper",
+        "found": "Combining GHOST and Casper"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "Vitalik",
+            "Buterin",
+            "person"
+          ],
+          [
+            "Diego",
+            "Hernandez",
+            "person"
+          ],
+          [
+            "Thor",
+            "Kamphefner",
+            "person"
+          ],
+          [
+            "Khiem",
+            "Pham",
+            "person"
+          ],
+          [
+            "Zhi",
+            "Qiao",
+            "person"
+          ],
+          [
+            "Danny",
+            "Ryan",
+            "person"
+          ],
+          [
+            "Juhyeok",
+            "Sin",
+            "person"
+          ],
+          [
+            "Ying",
+            "Wang",
+            "person"
+          ],
+          [
+            "Yan X",
+            "Zhang",
+            "person"
+          ]
+        ],
+        "found": [
+          "Vitalik Buterin",
+          "Diego Ortega Hernandez",
+          "Thor Kamphefner",
+          "Khiem Pham",
+          "Zhi Qiang Qiao",
+          "Danny Ryan",
+          "Juhyeok Sin",
+          "Ying Wang",
+          "Yan X Zhang"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2020",
+        "found": "2020"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "arXiv:2003.03052",
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2003.03052"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W3009765502",
+    "crossref_doi": "10.48550/arxiv.2003.03052",
+    "arxiv_id": "2003.03052",
+    "source_urls": [
+      "https://openalex.org/W3009765502"
+    ]
+  },
+  {
+    "ref_id": "ref-4",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "A Digital Signature Based on a Conventional Encryption Function",
+        "found": "A Digital Signature Based on a Conventional Encryption Function"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "Ralph C.",
+            "Merkle",
+            "person"
+          ]
+        ],
+        "found": [
+          "Ralph C. Merkle"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "1987",
+        "found": "1988"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Advances in Cryptology \u2014 CRYPTO '87, Lecture Notes in Computer Science",
+        "found": "Lecture Notes in Computer Science"
+      },
+      "pages": {
+        "match": "yes",
+        "extracted": "369-378",
+        "found": "369-378"
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.1007/3-540-48184-2_32"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W1600255172",
+    "crossref_doi": "10.1007/3-540-48184-2_32",
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W1600255172"
+    ]
+  },
+  {
+    "ref_id": "ref-5",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Robust Passive Quantum Memory in Three Dimensions, Part I: Thermal and Zero-Temperature Perturbative Stability",
+        "found": "Robust Passive Quantum Memory in Three Dimensions, Part I: Thermal and Zero-Temperature Perturbative Stability"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "Patrick",
+            "Hayden",
+            "person"
+          ]
+        ],
+        "found": [
+          "Patrick M. Hayden"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2026",
+        "found": "2026"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "arXiv:2611.21749",
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2611.21749"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7236226713",
+    "crossref_doi": "10.48550/arxiv.2611.21749",
+    "arxiv_id": "2611.21749",
+    "source_urls": [
+      "https://openalex.org/W7236226713"
+    ]
+  }
+]

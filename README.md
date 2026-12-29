@@ -48,10 +48,10 @@
 
 ## Headline Proved Theorems
 
-- `SszMerkleCodeCert.Proofs.sszCanonicalOffsets_sound` (`[]`) — canonical SSZ variable-length offset validation (`off_0 == fixed_len`, monotonicity, upper bound, exact zero-gap span).
-- `SszMerkleCodeCert.Proofs.sszPartitionSpan_exact_of_valid` (`[]`) — universal arbitrary-length zero-gap partition theorem summing to `totalLen`.
+- `SszMerkleCodeCert.Proofs.sszCanonicalOffsets_sound` (`[propext]`) — canonical SSZ variable-length offset validation (`off_0 == fixed_len`, monotonicity, upper bound, exact zero-gap span).
+- `SszMerkleCodeCert.Proofs.sszPartitionSpan_exact_of_valid` (`[propext]`) — universal arbitrary-length zero-gap partition theorem summing to `totalLen`.
 - `SszMerkleCodeCert.Proofs.sszBitlistSentinelCanonical_sound` (`[]`) — `Bitlist[N]` non-empty nonzero sentinel byte canonicality and `L <= N` ceiling.
-- `SszMerkleCodeCert.Proofs.merkleizePow2AndMixInLen_sound` (`[]`) — `merkleize(chunks, limit)` chunk ceiling, minimal power-of-2 padding, and injective `mix_in_length` anti-collision binding (`[0]` vs `[0, 0]`).
+- `SszMerkleCodeCert.Proofs.merkleizePow2AndMixInLen_sound` (`[propext]`) — `merkleize(chunks, limit)` chunk ceiling, minimal power-of-2 padding, and injective `mix_in_length` anti-collision binding (`[0]` vs `[0, 0]`).
 - `SszMerkleCodeCert.Proofs.generalizedIndexBranchSound_sound` (`[propext]`) — `g >= 1` exact `floor(log2(g))` depth, strict parent descent `g / 2 < g`, reachability safety (`g >= 1`), and branch verification soundness.
 - `SszMerkleCodeCert.Proofs.merkleHasherLeafCapacity_eq_nextPow2` (`[propext]`) — `MerkleHasher::with_leaves(n)` capacity equals `nextPow2 n` universally.
 - `SszMerkleCodeCert.Proofs.ssz_merkle_end_to_end_security_sound` (`[propext]`) — compositional end-to-end crown binding all four security specifications.

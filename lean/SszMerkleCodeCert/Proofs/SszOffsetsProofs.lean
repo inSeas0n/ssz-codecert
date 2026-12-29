@@ -1,6 +1,6 @@
 /-
-  SszMerkleCodeCert.Proofs.SszOffsetsProofs — Constructive Zero-Axiom Proofs for SSZ Canonical Offsets
-  Pure-Init Lean 4.37.0 (zero local definitions -> Kernel #6 PASS_TRUSTED_CLOSURE, zero axioms).
+  SszMerkleCodeCert.Proofs.SszOffsetsProofs — Constructive Proofs for SSZ Canonical Offsets
+  Pure-Init Lean 4.37.0 (zero local definitions -> Kernel #6 PASS_TRUSTED_CLOSURE, <= {propext}).
 -/
 
 import SszMerkleCodeCert.Spec.SszOffsets

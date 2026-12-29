@@ -30,10 +30,10 @@
 
     <rect x="454" y="0" width="200" height="68" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
     <text x="468" y="26" font-weight="700" fill="#4338ca">4/4 Mutant Reintro</text>
-    <text x="468" y="48" fill="#475569">TempDir · #![forbid(unsafe)]</text>
+    <text x="468" y="48" fill="#475569">TempDir · forbid(unsafe_code)</text>
 
     <rect x="671" y="0" width="201" height="68" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
     <text x="685" y="26" font-weight="700" fill="#047857">Dual-TCB 1.63%</text>
-    <text x="685" y="48" fill="#475569">75/4,591 LOC · 0 live bugs</text>
+    <text x="685" y="48" fill="#475569">75/4,593 LOC · 0 live bugs</text>
   </g>
 </svg>

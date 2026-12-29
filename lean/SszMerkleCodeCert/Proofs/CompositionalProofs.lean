@@ -16,7 +16,7 @@ open ConstellationCore.Protocol
 open SszMerkleCodeCert.Spec
 
 /-- Compositional End-to-End Crown Theorem binding all four Ethereum Consensus SSZ &
-    Merkleization Tier-1 specifications simultaneously with ZERO axioms. -/
+    Merkleization Tier-1 specifications simultaneously within `<= {propext}`. -/
 theorem ssz_merkle_end_to_end_security_sound :
     SszMerkleEndToEndSafe
       checkSszOffsets
