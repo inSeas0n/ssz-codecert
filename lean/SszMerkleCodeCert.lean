@@ -1,6 +1,7 @@
 /-
   SszMerkleCodeCert — Root Umbrella Module (Pure-Init Lean 4.37.0).
   Re-exports Spec, Proofs, and BugInjection.All in one compilation pass for Palomar leanexport.
+  References: Ethereum Consensus SSZ & Gasper (Buterin et al., arXiv:2003.03052).
 -/
 
 import SszMerkleCodeCert.Spec.SecuritySpec

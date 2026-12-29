@@ -122,7 +122,7 @@
   "file_sha256": {
     "lean/Challenge.lean": "25cb0d51cf5bfd854f9414bce35013e8a054cfc36b44ede4efd1f9724da51919",
     "lean/EmitGoldenVectors.lean": "b600c90ac1fc004533ae6df105f9a9e5951798108fbabe9285919416ba5ad93d",
-    "lean/SszMerkleCodeCert.lean": "90aad7045418598935879ea386cf2cca7dab057442a2804f3b6a004091260739",
+    "lean/SszMerkleCodeCert.lean": "f0d99a2b5bcfc25bdd45c9338d384ff0d012e57b0d36275d3c31c196f9d07f15",
     "lean/SszMerkleCodeCert/BugInjection/All.lean": "ee597eafc6b01f8ccd9c475e163768d87276bdf631209dfd1a454b12936466af",
     "lean/SszMerkleCodeCert/BugInjection/Mutants/M01_SszNonMonotonicOrGapOffset/Disproof.lean": "df157850db26b9302e720ebe95a101a16241548d4efe89242a0f73a29042fc45",
     "lean/SszMerkleCodeCert/BugInjection/Mutants/M01_SszNonMonotonicOrGapOffset/NonVacuity.lean": "3986d7e13a6dfcaa58d928d2233e310614a8eb26121b071243615f038a77dd85",
